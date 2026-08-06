@@ -398,29 +398,29 @@ const menuData = {
           "half": 140,
           "full": 270,
           "desc": "Slow-cooked yellow lentils tempered with aromatic garlic,cumin, red chilli and desi ghee.",
-          "image": "/images/Dal special/Dal-Fry.jpeg"
+          "image": "/images/Dal Special/Dal-Fry.jpeg"
         },
         {
           "name": "Dal Makhni",
           "price": 290,
           "desc": "Slow-cooked black lentils and kidney beans enriched with fresh cream and butter.",
-          "image": "/images/Dal special/Dal-Makhni.jpeg"
+          "image": "/images/Dal Special/Dal-Makhni.jpeg"
         },
         {
           "name": "Dal Makhni Rice",
           "price": 200,
           "desc": "PAIRED COMBO: A serving of creamy Dal Makhni layered over steaming hot basmati rice.",
-          "image": "/images/Dal special/Makhni-Chawal.jpeg"
+          "image": "/images/Dal Special/Makhni-Chawal.jpeg"
         },
         {
           "name": "Dal Moong Jeera Desi Ghee",
           "half": 110,
           "full": 210,
           "desc": "Light, wholesome yellow moong dal tempered with cumin seeds in pure desi ghee.",
-          "image": "/images/Dal special/Mung-Dal.jpeg"
+          "image": "/images/Dal Special/Mung-Dal.jpeg"
         }
       ],
-      "categoryImage": "/images/Dal special/Dal-default.jpeg"
+      "categoryImage": "/images/Dal Special/Dal-default.jpeg"
     },
     {
       "name": "Rice / Daliya",
