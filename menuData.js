@@ -61,19 +61,19 @@ const menuData = {
           "name": "Vrat Ki Kheer",
           "price": 200,
           "desc": "Creamy, slow-cooked samak rice pudding sweetened and garnished with dry fruits.",
-          "image": "/images/vrat special/Cholai-Kheer.jpeg"
+          "image": "/images/Vrat Special/Cholai-Kheer.jpeg"
         },
         {
           "name": "Vrat Special Aloo Jeera",
           "price": 125,
           "desc": "Potatoes tempered with cumin seeds and green chilies, prepared using sendha namak.",
-          "image": "/images/vrat special/Vrat-aloo.jpeg"
+          "image": "/images/Vrat Special/Vrat-aloo.jpeg"
         },
         {
           "name": "Vrat Special Aloo Gravy",
           "price": 120,
           "desc": "Traditional, warm potato curry seasoned for fasts with sendha namak and fresh herbs.",
-          "image": "/images/vrat special/Gravy-aloo.jpeg"
+          "image": "/images/Vrat Special/Gravy-aloo.jpeg"
         }
       ],
       "categoryImage": "/images/vrat special/_category-default.jpeg"
