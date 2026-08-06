@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desi Craving | Cook With Love</title>
+  <meta name="description"
+    content="Premium home-based cloud kitchen in Shamli. Authentic, fresh, and hygienic homemade meals prepared with love. Pickup only.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#364B2C',
+              dark: '#26351F',
+              light: '#4A663C'
+            },
+            sage: {
+              DEFAULT: '#7E9B82',
+              light: '#9BB4A0',
+              dark: '#617E65'
+            },
+            cream: {
+              warm: '#FAF8F5',
+              dark: '#1E1E1E'
+            },
+            accent: {
+              cream: '#F2EBDD'
+            },
+            charcoal: {
+              dark: '#2D2D2D',
+              light: '#4A4A4A',
+              white: '#F5F5F5'
+            },
+            neutral: {
+              950: '#262626',
+              900: '#333333',
+              850: '#3B3B3B',
+              800: '#434343'
+            }
+          },
+          fontFamily: {
+            heading: ['Fraunces', 'serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+  class="bg-cream-warm text-charcoal-dark dark:bg-cream-dark dark:text-charcoal-white transition-colors duration-300">
+
+  <!-- Full Screen Loader -->
+  <div id="loader"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-cream-warm dark:bg-cream-dark transition-opacity duration-500">
+    <div class="relative w-32 h-32 flex items-center justify-center">
+      <!-- Rotating border matching our new style -->
+      <div class="absolute inset-0 border-4 border-dashed border-olive rounded-full animate-spin-slow"></div>
+      <!-- Logo inside loader (intact circular logo) -->
+      <img src="logo.jpg" alt="Desi Craving Logo"
+        class="w-24 h-24 rounded-full object-cover shadow-lg animate-pulse-subtle">
+    </div>
+    <h2 class="mt-6 text-2xl font-bold font-heading text-olive dark:text-sage tracking-wider">Desi Craving</h2>
+    <p class="text-xs mt-2 uppercase tracking-widest text-sage dark:text-gray-400">Cook With Love</p>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header id="navbar"
+    class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 glassmorphism border-b border-gray-100 dark:border-neutral-800">
+    <div class="container mx-auto px-4 md:px-8 flex items-center justify-between">
+      <!-- Logo & Brand Name -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img src="logo.jpg" alt="Desi Craving Logo"
+          class="w-10 h-10 rounded-full object-cover shadow-md transition-transform group-hover:scale-105">
+        <div class="flex flex-col">
+          <span
+            class="text-lg md:text-xl font-black font-heading text-olive dark:text-white leading-none tracking-wide">Desi
+            Craving</span>
+          <span class="text-[9px] font-bold text-sage uppercase tracking-wider mt-0.5">Cook With Love</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 font-medium text-sm">
+        <a href="#home" class="nav-link text-olive transition-colors py-1 hover:text-olive font-bold"
+          data-section="home">Home</a>
+        <a href="#why-choose"
+          class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="why-choose">Why Us</a>
+        <a href="#menu" class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="menu">Dishes</a>
+        <a href="#reviews"
+          class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="reviews">Reviews</a>
+        <a href="#about" class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="about">About</a>
+        <a href="#gallery"
+          class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="gallery">Gallery</a>
+        <a href="#contact"
+          class="nav-link text-charcoal-light dark:text-gray-300 hover:text-olive transition-colors py-1"
+          data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-4">
+        <!-- Light / Dark Mode Toggle -->
+        <button id="theme-toggle"
+          class="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors shadow-sm"
+          aria-label="Toggle Theme">
+          <i data-lucide="sun" id="sun-icon" class="w-5 h-5 text-amber-500 hidden"></i>
+          <i data-lucide="moon" id="moon-icon" class="w-5 h-5 text-gray-700"></i>
+        </button>
+
+        <!-- CTA Button -->
+        <a href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-olive text-white rounded-xl hover:bg-olive-dark shadow-md shadow-olive/20 hover:shadow-lg transition-all font-semibold text-sm hover:-translate-y-0.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Order for Pickup</span>
+        </a>
+
+        <!-- Mobile Menu Trigger -->
+        <button id="menu-toggle"
+          class="lg:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 transition-colors"
+          aria-label="Open Navigation Menu">
+          <i data-lucide="menu" id="hamburger-icon" class="w-5 h-5 text-charcoal-dark dark:text-white"></i>
+          <i data-lucide="x" id="close-icon" class="w-5 h-5 text-charcoal-dark dark:text-white hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer Navigation -->
+  <div id="mobile-menu"
+    class="fixed inset-y-0 right-0 z-30 w-72 bg-cream-warm dark:bg-neutral-900 shadow-2xl transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col pt-24 px-6 border-l border-gray-100 dark:border-neutral-800">
+    <nav class="flex flex-col gap-6 text-lg font-semibold">
+      <a href="#home" class="mobile-nav-link text-olive flex items-center gap-3" data-section="home"><i
+          data-lucide="home" class="w-5 h-5"></i> Home</a>
+      <a href="#why-choose" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="why-choose"><i data-lucide="heart" class="w-5 h-5"></i> Why Choose Us</a>
+      <a href="#menu" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="menu"><i data-lucide="menu" class="w-5 h-5"></i> Featured Dishes</a>
+      <a href="#reviews" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="reviews"><i data-lucide="star" class="w-5 h-5"></i> Reviews</a>
+      <a href="#about" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="about"><i data-lucide="info" class="w-5 h-5"></i> About Us</a>
+      <a href="#gallery" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="gallery"><i data-lucide="image" class="w-5 h-5"></i> Gallery</a>
+      <a href="#contact" class="mobile-nav-link text-charcoal-dark dark:text-gray-300 flex items-center gap-3"
+        data-section="contact"><i data-lucide="phone" class="w-5 h-5"></i> Contact & Order</a>
+    </nav>
+    <div class="mt-auto mb-8 flex flex-col gap-4">
+      <a href="tel:9045895290"
+        class="flex items-center justify-center gap-2 w-full py-3 border border-olive text-olive hover:bg-olive/5 rounded-xl font-bold transition-all">
+        <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+      </a>
+      <a href="https://wa.me/919045895290" target="_blank"
+        class="flex items-center justify-center gap-2 w-full py-3 bg-[#25D366] text-white rounded-xl font-bold hover:bg-[#20ba56] transition-all">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Order
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Backdrop Overlay -->
+  <div id="mobile-menu-backdrop"
+    class="fixed inset-0 z-20 bg-black/40 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+
+  <!-- 1. Hero Section -->
+  <section id="home"
+    class="min-h-screen pt-24 pb-12 flex items-center relative overflow-hidden bg-gradient-to-b from-accent-cream/30 to-cream-warm dark:from-neutral-900 dark:to-cream-dark">
+    <!-- Decors -->
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-olive/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-sage/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Text content -->
+      <div class="reveal-left flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 bg-olive/10 text-olive rounded-full font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> Homemade Food Cooked With Love
+        </div>
+        <h1
+          class="text-4xl sm:text-5xl md:text-6xl font-black font-heading leading-tight tracking-tight text-charcoal-dark dark:text-white">
+          Savor the Taste of <span class="text-olive relative">Homemade<span
+              class="absolute left-0 bottom-1 w-full h-1 bg-sage/50 rounded-full"></span></span> Meals in Shamli
+        </h1>
+        <p class="text-charcoal-light dark:text-gray-300 text-lg max-w-lg leading-relaxed">
+          Welcome to <strong class="text-olive">Desi Craving</strong>. Our cloud kitchen currently offers self-pickup
+          only. Customers can place an order and collect it themselves from our kitchen.
+        </p>
+
+        <!-- Hero Actions -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <a href="#contact"
+            class="flex items-center justify-center gap-2 px-8 py-4 bg-olive text-white rounded-xl shadow-lg shadow-olive/20 hover:bg-olive-dark transition-all hover:scale-105 font-bold">
+            <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> Order & Pick Up
+          </a>
+          <a href="tel:9045895290"
+            class="flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 dark:border-neutral-700 hover:border-olive dark:hover:border-olive text-charcoal-dark dark:text-neutral-200 hover:text-olive dark:hover:text-olive rounded-xl transition-all hover:scale-105 font-bold bg-white/50 dark:bg-neutral-900/50">
+            <i data-lucide="phone" class="w-5 h-5"></i> Call Now
+          </a>
+        </div>
+
+        <!-- Quick Stats Badge -->
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-gray-200 dark:border-neutral-800 w-full">
+          <div>
+            <h4 class="text-2xl md:text-3xl font-bold font-heading text-olive count-up" data-target="500">0</h4>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Happy Patrons</p>
+          </div>
+          <div>
+            <h4 class="text-2xl md:text-3xl font-bold font-heading text-olive"><span class="count-up"
+                data-target="4.8">0</span>★</h4>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Google Reviews</p>
+          </div>
+          <div>
+            <h4 class="text-2xl md:text-3xl font-bold font-heading text-olive count-up" data-target="1500">0</h4>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Meals Served</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero image -->
+      <div class="reveal-right flex justify-center relative">
+        <div class="relative w-full max-w-md md:max-w-lg aspect-square flex items-center justify-center">
+          <div class="absolute inset-4 bg-gradient-to-tr from-olive to-sage rounded-[40px] rotate-6 opacity-10"></div>
+          <div class="absolute inset-4 bg-gradient-to-bl from-sage to-olive rounded-[40px] -rotate-6 opacity-10"></div>
+          <!-- Main Hero Plate -->
+          <div
+            class="relative w-[85%] aspect-square rounded-full overflow-hidden shadow-2xl border-8 border-white dark:border-neutral-800 animate-spin-slow">
+            <img src="hero.jpg" alt="Special Thali" class="w-full h-full object-cover">
+          </div>
+
+          <!-- Flying Accent Badge 1 -->
+          <div
+            class="absolute top-8 left-4 bg-white dark:bg-neutral-800 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-100 dark:border-neutral-700 animate-pulse-subtle">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <div>
+              <p class="text-xs text-gray-400">100% Hygienic</p>
+              <p class="text-sm font-bold">Kitchen Prep</p>
+            </div>
+          </div>
+
+          <!-- Flying Accent Badge 2 -->
+          <div
+            class="absolute bottom-12 right-2 bg-white dark:bg-neutral-800 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-100 dark:border-neutral-700">
+            <i data-lucide="sparkles" class="w-5 h-5 text-sage"></i>
+            <div>
+              <p class="text-xs text-gray-400">Self Pickup</p>
+              <p class="text-sm font-bold">Fresh & Hot</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Why Choose Us Section -->
+  <section id="why-choose" class="py-24 bg-cream-warm dark:bg-cream-dark">
+    <div class="container mx-auto px-4 md:px-8">
+      <div class="reveal flex flex-col items-center text-center mb-16 space-y-4">
+        <span class="text-sm uppercase tracking-widest text-olive font-bold">Why Desi Craving</span>
+        <h2 class="text-3xl md:text-5xl font-black font-heading">Hygienic, Healthy & Homemade</h2>
+        <div class="w-20 h-1 bg-olive rounded-full"></div>
+      </div>
+
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="leaf" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">Fresh Ingredients</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">We source vegetables, premium oils, and
+            high-grade spices daily to ensure the highest flavor standards.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">Homemade Taste</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Cooked by a passionate home-chef (Mom),
+            giving you that nostalgic comfort of pure, healthy family cooking.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">100% Hygienic Kitchen</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Our kitchen complies strictly with
+            standard hygiene checks. Clean utensils, gloves, hairnets are mandatory.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">No Added Preservatives</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Absolutely no artificial colors, chemical
+            preservatives, or Monosodium glutamate (MSG) added.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">Freshly Cooked Post-Order</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">We do not believe in cold storage. Your
+            meals are only fired up in the kitchen after you order.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-neutral-900 hover:shadow-lg transition-shadow group">
+          <div
+            class="w-12 h-12 bg-olive/10 rounded-2xl flex items-center justify-center text-olive mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="package" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold font-heading mb-3">Neat & Safe Packaging</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Packed in food-grade, spill-proof
+            containers to make transport and self-pickup convenient.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Dishes Section -->
+  <section id="menu" class="py-24 bg-cream-warm dark:bg-cream-dark scroll-mt-12">
+    <div class="container mx-auto px-4 md:px-8">
+      <!-- Section Header -->
+      <div class="reveal flex flex-col items-center text-center space-y-4 mb-12">
+        <span class="text-sm uppercase tracking-widest text-olive font-bold">Chef's Selection</span>
+        <h2 class="text-3xl md:text-5xl font-black font-heading">Our Featured Dishes</h2>
+        <div class="w-20 h-1 bg-olive rounded-full"></div>
+        <p class="text-gray-500 dark:text-gray-400 max-w-xl">Freshly cooked on-order. Filter by categories or search
+          your favorite dishes below to build your pickup pack.</p>
+      </div>
+
+      <!-- Filter and Search Bar -->
+      <div
+        class="reveal flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 bg-white dark:bg-neutral-950 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-900">
+        <!-- Categories Tab Bar -->
+        <div id="category-tabs"
+          class="flex flex-nowrap lg:flex-wrap items-center gap-2 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-2 lg:pb-0 w-full lg:max-w-[70%]">
+          <!-- Dynamic categories will be rendered here -->
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <input type="text" id="menu-search" placeholder="Search menu dishes..."
+            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        </div>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menu-grid" class="stagger-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Menu cards generated dynamically by app.js -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="menu-empty-state" class="hidden text-center py-16 flex-col items-center">
+        <i data-lucide="utensils-cross" class="w-12 h-12 text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-bold">No dishes match your search</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Try resetting the filters or modifying your search
+          query.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Google Reviews Section -->
+  <section id="reviews" class="py-24 bg-cream-warm dark:bg-cream-dark">
+    <div class="container mx-auto px-4 md:px-8">
+      <!-- Header -->
+      <div class="reveal flex flex-col md:flex-row items-center md:items-end justify-between mb-16 gap-6">
+        <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-3">
+          <span class="text-sm uppercase tracking-widest text-olive font-bold">Patron Love</span>
+          <h2 class="text-3xl md:text-5xl font-black font-heading">Reviews From Cook With Love</h2>
+          <div class="w-20 h-1 bg-olive rounded-full"></div>
+        </div>
+
+        <!-- Score Board -->
+        <div
+          class="bg-white dark:bg-neutral-950 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-900 flex items-center gap-4">
+          <div class="text-right">
+            <p class="text-2xl font-black font-heading text-olive">4.8 / 5</p>
+            <p class="text-xs text-gray-400 mt-1">based on 120+ Google reviews</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <a href="https://maps.app.goo.gl/qHi33jKKz1DMH35a8?g_st=aw" target="_blank"
+              class="text-xs text-olive font-bold flex items-center gap-1 hover:underline">
+              Write a Review on Google <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Carousel Slider -->
+      <div class="reveal relative overflow-hidden">
+        <div id="reviews-carousel"
+          class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-4 px-1">
+          <!-- Slide cards inserted dynamically by app.js -->
+        </div>
+
+        <!-- Carousel navigation buttons -->
+        <div class="flex justify-center gap-4 mt-8">
+          <button id="carousel-prev"
+            class="p-3 bg-white dark:bg-neutral-900 hover:bg-olive hover:text-white rounded-full border border-gray-100 dark:border-neutral-800 shadow-sm transition-all"
+            aria-label="Previous Review">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="carousel-next"
+            class="p-3 bg-white dark:bg-neutral-900 hover:bg-olive hover:text-white rounded-full border border-gray-100 dark:border-neutral-800 shadow-sm transition-all"
+            aria-label="Next Review">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. About Founder Section -->
+  <section id="about"
+    class="py-24 bg-accent-cream/20 dark:bg-neutral-900/30 border-t border-accent-cream/50 dark:border-neutral-900">
+    <div class="container mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- About Image frame with decorative borders -->
+        <div class="reveal-left flex justify-center relative">
+          <div
+            class="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-neutral-800">
+            <img src="founder.jpg" alt="Mrs. Manju Wadhva – Founder & Head Chef of Desi Craving"
+              class="w-full h-full object-cover object-[center_15%]">
+            <!-- Floating experience tag -->
+            <div
+              class="absolute bottom-6 left-6 bg-white dark:bg-neutral-800 p-4 rounded-2xl shadow-xl border border-gray-100 dark:border-neutral-700 flex items-center gap-3">
+              <div class="w-10 h-10 bg-olive/10 rounded-xl flex items-center justify-center text-olive">
+                <i data-lucide="chef-hat" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-gray-400">Founder & Head Chef</p>
+                <p class="text-sm font-bold">Mrs. Manju Wadhva</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-6 -right-6 w-32 h-32 bg-olive/10 rounded-full blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- About Text details -->
+        <div class="reveal-right flex flex-col space-y-6">
+          <span class="text-sm uppercase tracking-widest text-olive font-bold">Our Chef</span>
+          <h2 class="text-3xl md:text-5xl font-black font-heading leading-tight">Mrs. Manju Wadhva</h2>
+          <div class="w-16 h-1 bg-olive rounded-full"></div>
+
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+            Cooking has always been Mrs. Manju Wadhva's greatest passion. Every single dish served at Desi Craving is
+            handcrafted under her personal supervision with the same warmth, hygiene, and authentic recipes she has
+            perfected for her own family over decades.
+          </p>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+            By sourcing fresh local produce daily, skipping artificial preservatives, and cooking only after you confirm
+            your order, she ensures every bite is pure comfort food. Cooked with love, from our kitchen to your home.
+          </p>
+
+          <div class="flex items-center gap-6 pt-6 border-t border-gray-200 dark:border-neutral-800">
+            <div>
+              <p class="font-heading text-xl font-bold text-neutral-900 dark:text-white">Mrs. Manju Wadhva</p>
+              <p class="text-xs text-gray-400 font-bold uppercase mt-1">Founder & Head Chef</p>
+            </div>
+            <!-- Signature Placeholder -->
+            <div class="w-28 opacity-60 dark:invert">
+              <img src="https://images.unsplash.com/photo-1614036417651-efe5912149d8?auto=format&fit=crop&q=80&w=200"
+                alt="Signature" class="h-10 object-contain">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gallery Section -->
+  <section id="gallery" class="py-24 bg-cream-warm dark:bg-cream-dark">
+    <div class="container mx-auto px-4 md:px-8">
+
+      <!-- Heading -->
+      <div class="reveal flex flex-col items-center text-center mb-16 space-y-4">
+        <span class="text-sm uppercase tracking-widest text-olive font-bold">
+          Snapshots
+        </span>
+
+        <h2 class="text-3xl md:text-5xl font-black font-heading">
+          Our Kitchen & Food Gallery
+        </h2>
+
+        <div class="w-20 h-1 bg-olive rounded-full"></div>
+
+        <p class="text-gray-500 dark:text-gray-400 max-w-md">
+          Take a visual tour of our clean kitchen prep spaces,
+          premium packaging, and cooked dishes.
+        </p>
+      </div>
+
+      <!-- Masonry Gallery -->
+      <div id="gallery-grid" class="reveal columns-2 md:columns-3 lg:columns-4 gap-4">
+
+        <!-- Card 1 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Aloo-Chat.jpeg" alt="Aloo Chat"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Paneer-Roll.jpeg" alt="Paneer Roll"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Thandi-Kheer.jpeg" alt="Thandi Kheer"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Elaichi.jpeg" alt="Elaichi Tea"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Veg-Appe.jpeg" alt="Veg Appe"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Dal-Makhni.jpeg" alt="Dal Makhni"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Suji-Nashta.jpeg" alt="Suji Nashta"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="mb-4 break-inside-avoid relative overflow-hidden rounded-2xl group cursor-pointer shadow-sm">
+          <img src="Gallery/Pasta.jpeg" alt="Pasta"
+            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Contact & Order Section -->
+  <section id="contact"
+    class="py-24 bg-accent-cream/20 dark:bg-neutral-900/30 border-y border-accent-cream/50 dark:border-neutral-900 scroll-mt-12">
+    <div class="container mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Contact details column -->
+        <div class="lg:col-span-5 reveal-left space-y-8">
+          <div class="space-y-3">
+            <span class="text-sm uppercase tracking-widest text-olive font-bold">Get In Touch</span>
+            <h2 class="text-3xl md:text-5xl font-black font-heading">Find Us & Connect</h2>
+            <div class="w-16 h-1 bg-olive rounded-full"></div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-4">We are located in Shamli. Please note that our
+              kitchen is <strong>self-pickup only</strong>. Place your order below and collect it when hot!</p>
+          </div>
+
+          <!-- Contact items list -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Call Us</h4>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">9045895290</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">WhatsApp</h4>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">+91 9045895290</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 sm:col-span-2">
+              <div class="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Kitchen Location</h4>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Bypass Road, Railpar, Near Gurudwara, Shamli -
+                  247776</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 sm:col-span-2">
+              <div class="w-10 h-10 rounded-xl bg-olive/10 text-olive flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Working Hours</h4>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Mon - Sun: 8:00 AM - 10:00 PM (Pickup Only)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pickup Timings Table -->
+          <div
+            class="bg-white dark:bg-neutral-950 p-6 rounded-2xl border border-gray-100 dark:border-neutral-900 shadow-sm">
+            <h4 class="font-bold font-heading mb-4 text-neutral-800 dark:text-white">Self-Pickup Slots</h4>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between border-b border-gray-100 dark:border-neutral-900 pb-2">
+                <span class="text-gray-500">Breakfast Pickups</span>
+                <span class="font-semibold text-olive">8:30 AM - 10:30 AM</span>
+              </div>
+              <div class="flex justify-between border-b border-gray-100 dark:border-neutral-900 pb-2">
+                <span class="text-gray-500">Lunch Pickups</span>
+                <span class="font-semibold text-olive">12:30 PM - 3:00 PM</span>
+              </div>
+              <div class="flex justify-between border-b border-gray-100 dark:border-neutral-900 pb-2">
+                <span class="text-gray-500">Evening Snacks Pickups</span>
+                <span class="font-semibold text-olive">4:30 PM - 6:30 PM</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Dinner Pickups</span>
+                <span class="font-semibold text-olive">8:00 PM - 10:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order form box (Pickup details) -->
+        <div
+          class="lg:col-span-7 reveal-right bg-white dark:bg-neutral-950 p-6 md:p-8 rounded-3xl shadow-lg border border-gray-100 dark:border-neutral-900">
+          <h3 class="text-2xl font-bold font-heading mb-6 text-olive">Place Your Pickup Order</h3>
+          <form id="order-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name"
+                  class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Your
+                  Name *</label>
+                <input type="text" id="name" required placeholder="Enter full name"
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm">
+              </div>
+
+              <div>
+                <label for="phone"
+                  class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">WhatsApp
+                  Number *</label>
+                <input type="tel" id="phone" required placeholder="Enter 10-digit number"
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="date"
+                  class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Pickup
+                  Date *</label>
+                <input type="date" id="date" required
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm">
+              </div>
+
+              <div>
+                <label for="time"
+                  class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Preferred
+                  Pickup Slot *</label>
+                <select id="time" required
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm">
+                  <option value="" disabled selected>Select pickup slot</option>
+                  <option value="Breakfast (8:30 AM - 10:30 AM)">Breakfast (8:30 AM - 10:30 AM)</option>
+                  <option value="Lunch (12:30 PM - 3:00 PM)">Lunch (12:30 PM - 3:00 PM)</option>
+                  <option value="Snacks (4:30 PM - 6:30 PM)">Snacks (4:30 PM - 6:30 PM)</option>
+                  <option value="Dinner (8:00 PM - 10:00 PM)">Dinner (8:00 PM - 10:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="items"
+                class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Order
+                Items Details *</label>
+              <textarea id="items" required rows="3" placeholder="e.g. 2 Paneer Thalis, 1 Veg Pulao, 2 Extra Roti"
+                class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm"></textarea>
+            </div>
+
+            <div>
+              <label for="instructions"
+                class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Special
+                instructions</label>
+              <textarea id="instructions" rows="2" placeholder="e.g. Make it medium spicy, less oil, or no onions"
+                class="w-full px-4 py-3 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive dark:text-white transition-all text-sm"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-4 bg-olive text-white rounded-xl shadow-lg shadow-olive/20 hover:bg-olive-dark font-bold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> Submit & Open WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Google Map Section -->
+  <section id="map"
+    class="h-96 w-full rounded-none overflow-hidden relative border-t border-gray-100 dark:border-neutral-900">
+    <iframe
+      src="https://maps.google.com/maps?q=Bypass%20Road,%20Railpar,%20Near%20Gurudwara,%20Shamli%20-%20247776&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      class="w-full h-full border-0 absolute inset-0" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="Google Maps Location">
+    </iframe>
+
+    <!-- Floating View Maps CTA Button -->
+    <div class="absolute bottom-6 left-6 z-10">
+      <a href="https://maps.app.goo.gl/qHi33jKKz1DMH35a8?g_st=aw" target="_blank"
+        class="flex items-center gap-2 px-5 py-3 bg-white dark:bg-neutral-900 text-olive dark:text-white font-bold rounded-xl shadow-2xl hover:scale-105 transition-transform text-sm border border-gray-100 dark:border-neutral-850">
+        <i data-lucide="map" class="w-4 h-4"></i> View on Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- 9. Footer Section -->
+  <footer class="bg-neutral-950 text-neutral-450 pt-16 pb-8 border-t border-neutral-900">
+    <div
+      class="container mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-neutral-900">
+      <!-- Info Column -->
+      <div class="space-y-4">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="logo.jpg" alt="Desi Craving Logo" class="w-10 h-10 rounded-full object-cover">
+          <span class="text-xl font-bold font-heading text-white tracking-wide">Desi Craving</span>
+        </a>
+        <p class="text-sm text-neutral-500 leading-relaxed">
+          Premium home-based cloud kitchen in Shamli. Offering delicious, hygienic, home-cooked food prepared with love
+          under Mrs. Manju Wadhva.
+        </p>
+      </div>
+
+      <!-- Links Column -->
+      <div>
+        <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-6">Quick Links</h4>
+        <nav class="flex flex-col gap-3 text-sm">
+          <a href="#home" class="hover:text-sage transition-colors">Home</a>
+          <a href="#why-choose" class="hover:text-sage transition-colors">Why Choose Us</a>
+          <a href="#menu" class="hover:text-sage transition-colors">Featured Dishes</a>
+          <a href="#reviews" class="hover:text-sage transition-colors">Reviews</a>
+          <a href="#about" class="hover:text-sage transition-colors">About Us</a>
+        </nav>
+      </div>
+
+      <!-- Kitchen location info -->
+      <div>
+        <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-6">Pickup Location</h4>
+        <p class="text-sm text-neutral-500 leading-relaxed mb-4">
+          Bypass Road, Railpar, Near Gurudwara, Shamli - 247776
+        </p>
+        <div class="flex items-center gap-2 text-xs text-sage bg-sage/10 px-3 py-2 rounded-lg w-max">
+          <i data-lucide="info" class="w-3.5 h-3.5"></i> Self-Pickup Only
+        </div>
+      </div>
+
+      <!-- Social and contact -->
+      <div class="space-y-4">
+        <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-2">Connect With Us</h4>
+        <p class="text-sm text-white font-bold">Call: 9045895290</p>
+        <p class="text-sm text-neutral-550">WhatsApp: +91 9045895290</p>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4 pt-2">
+          <a href="https://instagram.com" target="_blank"
+            class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-olive hover:text-white flex items-center justify-center transition-colors text-neutral-450"
+            aria-label="Instagram Page">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank"
+            class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-olive hover:text-white flex items-center justify-center transition-colors text-neutral-450"
+            aria-label="Facebook Page">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/919045895290" target="_blank"
+            class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-colors text-neutral-450"
+            aria-label="WhatsApp Chat">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright and Policies -->
+    <div
+      class="container mx-auto px-4 md:px-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-600">
+      <p>&copy; 2026 Desi Craving. All Rights Reserved. Cook With Love.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-neutral-400 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-neutral-400 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Pulsing WhatsApp Button (Pickup-only tooltip) -->
+  <a href="https://wa.me/919045895290" target="_blank"
+    class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:bg-[#20ba56] hover:scale-110 active:scale-95 transition-all duration-300 group cursor-pointer animate-bounce"
+    aria-label="Order on WhatsApp">
+    <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+    <span
+      class="absolute right-16 scale-0 group-hover:scale-100 bg-neutral-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md whitespace-nowrap transition-transform origin-right duration-200">Order
+      for Pickup</span>
+  </a>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox"
+    class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0">
+    <button id="lightbox-close"
+      class="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+      aria-label="Close Lightbox">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-prev"
+      class="absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+      aria-label="Previous Image">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-next"
+      class="absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+      aria-label="Next Image">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl max-h-[80vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Zoomed view"
+        class="max-w-full max-h-full rounded-lg object-contain shadow-2xl">
+      <p id="lightbox-caption" class="text-white text-sm font-semibold mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Portion Selection Modal -->
+  <div id="portion-modal"
+    class="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0">
+    <div
+      class="bg-white dark:bg-neutral-900 rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-gray-150 dark:border-neutral-800 transform scale-95 transition-transform duration-300">
+      <h3 class="text-lg font-bold font-heading text-neutral-900 dark:text-white mb-2" id="portion-modal-title">Select
+        Portion</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-450 mb-4" id="portion-modal-desc">Choose a size for this item.</p>
+      <div class="space-y-3 mb-6" id="portion-options">
+        <!-- Portion options will be loaded here dynamically -->
+      </div>
+      <div class="flex gap-3">
+        <button id="portion-modal-cancel"
+          class="flex-1 py-2.5 border border-gray-200 dark:border-neutral-700 rounded-xl text-sm font-semibold hover:bg-gray-50 dark:hover:bg-neutral-850 transition-colors">Cancel</button>
+        <button id="portion-modal-confirm"
+          class="flex-1 py-2.5 bg-olive hover:bg-olive-dark text-white rounded-xl text-sm font-semibold transition-colors">Add
+          to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Toggle Trigger -->
+  <button id="cart-toggle-btn"
+    class="fixed bottom-6 right-24 z-40 bg-olive text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:bg-olive-dark hover:scale-110 active:scale-95 transition-all duration-300 hidden"
+    aria-label="View Order">
+    <div class="relative">
+      <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+      <span
+        class="absolute -top-2.5 -right-2.5 bg-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+        id="cart-toggle-badge">0</span>
+    </div>
+  </button>
+
+  <!-- Floating Order Summary Panel -->
+  <div id="order-summary-panel"
+    class="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-3rem)] bg-white dark:bg-neutral-950 rounded-3xl shadow-2xl border border-gray-150 dark:border-neutral-900 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 flex flex-col max-h-[60vh]">
+    <!-- Panel Header -->
+    <div class="p-6 border-b border-gray-100 dark:border-neutral-900 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-olive"></i>
+        <h3 class="font-bold font-heading text-lg text-neutral-900 dark:text-white">Your Pickup Pack</h3>
+        <span class="bg-olive/10 text-olive text-xs font-bold px-2.5 py-0.5 rounded-full" id="order-badge">0</span>
+      </div>
+      <button id="close-summary"
+        class="p-1.5 rounded-full hover:bg-gray-150 dark:hover:bg-neutral-900 transition-colors text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <!-- Panel Items List -->
+    <div class="flex-grow overflow-y-auto p-6 space-y-4" id="order-items-list">
+      <!-- Items generated dynamically -->
+    </div>
+    <!-- Panel Footer -->
+    <div
+      class="p-6 border-t border-gray-100 dark:border-neutral-900 bg-gray-50/50 dark:bg-neutral-900/50 rounded-b-3xl">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm font-bold text-gray-500 dark:text-gray-400">Estimated Total</span>
+        <span class="text-xl font-black text-olive" id="order-total-price">₹0</span>
+      </div>
+      <button id="order-checkout-btn"
+        class="w-full py-3.5 bg-olive text-white rounded-xl font-bold hover:bg-olive-dark transition-all flex items-center justify-center gap-2 shadow-md shadow-olive/20">
+        <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i> Order on WhatsApp (Pickup)
+      </button>
+      <p class="text-center text-[10px] text-gray-400 mt-2 font-medium uppercase tracking-wider">Pickup Only • Cooked
+        Fresh Post-Order</p>
+    </div>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="menuData.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
