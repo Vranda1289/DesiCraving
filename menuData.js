@@ -280,8 +280,8 @@ const menuData = {
       "items": [
         {
           "name": "Dahi Tadka",
-          "half": 75,
-          "full": 150,
+          "half": 110,
+          "full": 220,
           "desc": "Tangy yogurt tempered with mustard seeds, curry leaves, onions, and dry red chilies.",
           "image": "/images/Dahi Tadka/Dahi-Tadka.jpeg"
         }
