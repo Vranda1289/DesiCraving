@@ -83,15 +83,15 @@ const menuData = {
       "items": [
         {
           "name": "Paneer Bhurji",
-          "half": 165,
-          "full": 320,
+          "half": 180,
+          "full": 350,
           "desc": "Scrambled cottage cheese stir-fried with onions, tomatoes, and aromatic spices.",
           "image": "/images/Paneer/Paneer-Bhurji.jpeg"
         },
         {
           "name": "Shahi Paneer",
-          "half": 165,
-          "full": 320,
+          "half": 180,
+          "full": 350,
           "desc": "Soft paneer cubes simmered in a rich, sweet, and creamy tomato-cashew gravy.",
           "image": "/images/Paneer/Shahi-Paneer.jpeg"
         },
@@ -104,8 +104,8 @@ const menuData = {
         },
         {
           "name": "Matar Paneer",
-          "half": 165,
-          "full": 320,
+          "half": 180,
+          "full": 350,
           "desc": "Classic combination of soft paneer cubes and tender green peas cooked in a spiced curry.",
           "image": "/images/Paneer/Matar-Paneer.jpeg"
         },
@@ -137,31 +137,31 @@ const menuData = {
       "items": [
         {
           "name": "Royal Thali Matar Paneer",
-          "price": 399,
+          "price": 429,
           "desc": "Grand meal of Matar Paneer, dal, rice, raita, rotis, salad, and a sweet dessert.",
           "image": "/images/Thali/Royal-Thali.jpeg"
         },
         {
           "name": "Matar Paneer, 4 Butter Roti with Raita Thali",
-          "price": 250,
+          "price": 299,
           "desc": "Hearty combo of spiced Matar Paneer, 4 butter-brushed rotis, and chilled raita.",
           "image": "/images/Thali/shahi-paneerThali.jpeg"
         },
         {
           "name": "Royal Thali Shahi Paneer",
-          "price": 399,
+          "price": 429,
           "desc": "Festive platter featuring creamy Shahi Paneer, dal, rice, raita, breads, and dessert.",
           "image": "/images/Thali/Royal-Thali.jpeg"
         },
         {
           "name": "Paneer Bhurji, 4 Tava Butter Roti + Raita Thali",
-          "price": 250,
+          "price": 299,
           "desc": "Pan-fried paneer bhurji served with 4 butter tawa rotis and refreshing raita.",
           "image": "/images/Thali/shahi-paneerThali.jpeg"
         },
         {
           "name": "Shahi Paneer with Raita, 4 Butter Tava Roti Thali",
-          "price": 250,
+          "price": 299,
           "desc": "Indulgent Shahi Paneer paired with chilled raita and 4 soft butter tava rotis.",
           "image": "/images/Thali/shahi-paneerThali.jpeg"
         }
@@ -239,22 +239,22 @@ const menuData = {
       "items": [
         {
           "name": "Aloo Raita",
-          "half": 50,
-          "full": 100,
+          "half": 70,
+          "full": 130,
           "desc": "Cooling whipped yogurt mixed with boiled potato bits, cumin, and mild spices.",
           "image": "/images/Raita/Aloo-Raita.jpeg"
         },
         {
           "name": "Boondi Raita",
-          "half": 50,
-          "full": 100,
+          "half": 70,
+          "full": 130,
           "desc": "Chilled yogurt mixed with crispy chickpea flour droplets (boondi) and herbs.",
           "image": "/images/Raita/Boondi-Raita.jpeg"
         },
         {
           "name": "Mix Veg Raita",
-          "half": 50,
-          "full": 100,
+          "half": 70,
+          "full": 130,
           "desc": "Refreshing curd infused with finely chopped onions, tomatoes, and cucumbers.",
           "image": "/images/Raita/Veg-Raita.jpeg"
         },
@@ -267,8 +267,8 @@ const menuData = {
         // },
         {
           "name": "Curd",
-          "half": 50,
-          "full": 100,
+          "half": 70,
+          "full": 130,
           "desc": "Fresh, creamy home-set yogurt - the perfect side to balance spicy dishes.",
           "image": "/images/Raita/Curd.jpeg"
         }
@@ -402,7 +402,8 @@ const menuData = {
         },
         {
           "name": "Dal Makhni",
-          "price": 290,
+          "half": 160,
+          "full": 320,
           "desc": "Slow-cooked black lentils and kidney beans enriched with fresh cream and butter.",
           "image": "/images/Dal Special/Dal-Makhni.jpeg"
         },
